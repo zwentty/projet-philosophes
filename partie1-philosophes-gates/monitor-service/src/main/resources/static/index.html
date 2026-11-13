@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dîner des philosophes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Dîner des philosophes</h1>
+    <p class="subtitle">Partie 1 — philosophes gâtés · tableau de bord du monitor-service</p>
+  </div>
+  <div class="controls">
+    <span id="connection" class="pill">connexion…</span>
+    <label>Fenêtre
+      <select id="window">
+        <option value="30">30 s</option>
+        <option value="60" selected>60 s</option>
+        <option value="120">2 min</option>
+        <option value="300">5 min</option>
+      </select>
+    </label>
+    <button id="pause" type="button">Pause</button>
+    <button id="reset" type="button" class="danger">Réinitialiser</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <section>
+    <h2>Philosophes</h2>
+    <div class="legend">
+      <span><i class="dot THINKING"></i>Pense</span>
+      <span><i class="dot HUNGRY"></i>A faim</span>
+      <span><i class="dot EATING"></i>Mange</span>
+      <span><i class="dot INACTIVE"></i>Inactif</span>
+    </div>
+    <div class="cards" id="cards"><p class="empty">En attente des premiers événements…</p></div>
+  </section>
+
+  <section>
+    <h2>Chronogramme <small>(placement selon l'heure physique, ordre selon l'horloge logique)</small></h2>
+    <div class="timeline-wrap"><svg id="timeline" role="img" aria-label="Chronogramme des états"></svg></div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Journal des événements <small>(ordre d'arrivée au moniteur)</small></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Reçu à</th><th>Philosophe</th><th>Événement</th><th>H</th><th>Repas</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Historique reconstruit <small id="history-title">(cliquez sur un philosophe)</small></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>H</th><th>Événement</th><th>Repas</th><th>Heure émetteur</th><th>Arrivée</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

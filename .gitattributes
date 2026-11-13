@@ -1,0 +1,9 @@
+* text=auto
+
+# Scripts Unix : toujours LF (sinon erreurs "bad interpreter" sous Linux/macOS/Docker)
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripts Windows : toujours CRLF
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf

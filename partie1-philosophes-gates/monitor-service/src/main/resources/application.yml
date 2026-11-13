@@ -1,0 +1,17 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: monitor-service
+
+monitor:
+  max-events-per-philosopher: 5000
+  recent-capacity: 500
+  inactive-after: 15s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

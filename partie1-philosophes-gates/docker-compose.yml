@@ -1,0 +1,45 @@
+# Partie 1 : 1 moniteur + 5 philosophes.
+#   docker compose up --build
+#   -> tableau de bord : http://localhost:8080
+#   -> philosophe i     : http://localhost:808i/api/philosopher
+
+x-philosopher: &philosopher
+  build: ./philosopher-service
+  image: diner/philosopher-service:partie1
+  depends_on:
+    - monitor-service
+  environment: &philosopher-env
+    MONITOR_URL: http://monitor-service:8080
+    SERVER_PORT: "8081"
+
+services:
+  monitor-service:
+    build: ./monitor-service
+    image: diner/monitor-service:partie1
+    ports:
+      - "8080:8080"
+
+  philosopher-1:
+    <<: *philosopher
+    environment: { <<: *philosopher-env, PHILOSOPHER_ID: "1", PHILOSOPHER_NAME: "Socrate" }
+    ports: ["8081:8081"]
+
+  philosopher-2:
+    <<: *philosopher
+    environment: { <<: *philosopher-env, PHILOSOPHER_ID: "2", PHILOSOPHER_NAME: "Platon" }
+    ports: ["8082:8081"]
+
+  philosopher-3:
+    <<: *philosopher
+    environment: { <<: *philosopher-env, PHILOSOPHER_ID: "3", PHILOSOPHER_NAME: "Aristote" }
+    ports: ["8083:8081"]
+
+  philosopher-4:
+    <<: *philosopher
+    environment: { <<: *philosopher-env, PHILOSOPHER_ID: "4", PHILOSOPHER_NAME: "Descartes" }
+    ports: ["8084:8081"]
+
+  philosopher-5:
+    <<: *philosopher
+    environment: { <<: *philosopher-env, PHILOSOPHER_ID: "5", PHILOSOPHER_NAME: "Kant" }
+    ports: ["8085:8081"]

@@ -1,0 +1,30 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: philosopher-service
+
+# Toutes ces valeurs peuvent être surchargées en ligne de commande
+# (--philosopher.id=3) ou par variable d'environnement (PHILOSOPHER_ID=3).
+philosopher:
+  id: 1
+  name: ""                       # vide => "Philosophe-<id>"
+  monitor-url: ${MONITOR_URL:http://localhost:8080}
+  http-timeout: 1s
+  auto-start: true
+  think:
+    min: 2s
+    max: 6s
+  hungry:
+    min: 200ms
+    max: 800ms
+  eat:
+    min: 1s
+    max: 4s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
