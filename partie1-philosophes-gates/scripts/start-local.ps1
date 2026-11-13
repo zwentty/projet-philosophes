@@ -19,7 +19,7 @@ if (Test-Path $pidFile) {
 
 if (-not $SkipBuild) {
     Write-Host 'Construction des jars...'
-    & (Join-Path $root 'mvnw.cmd') -q -B -f (Join-Path $root 'pom.xml') package -DskipTests
+    & (Join-Path $root 'mvnw.cmd') -q -B -f (Join-Path $root 'pom.xml') package
     if ($LASTEXITCODE -ne 0) { throw 'La construction Maven a échoué' }
 }
 
@@ -52,6 +52,6 @@ for ($i = 1; $i -le $N; $i++) {
 }
 
 Write-Host ''
-Write-Host 'Tableau de bord : http://localhost:8080' -ForegroundColor Green
+Write-Host 'Moniteur        : http://localhost:8080/api/philosophers' -ForegroundColor Green
 Write-Host "Logs            : $logs"
 Write-Host 'Arrêt           : .\scripts\stop-local.ps1'

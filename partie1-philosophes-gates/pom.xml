@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  POM agrégateur de la partie 1 : permet de construire/tester les deux
-  microservices d'un coup (./mvnw clean verify). Chaque module reste un
+  POM agrégateur de la partie 1 : permet de construire les deux
+  microservices d'un coup (./mvnw clean package). Chaque module reste un
   projet Spring Boot autonome (parent = spring-boot-starter-parent).
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"

@@ -15,7 +15,7 @@ fi
 
 if [[ "${2:-}" != "--skip-build" ]]; then
   echo "Construction des jars..."
-  "$ROOT/mvnw" -q -B -f "$ROOT/pom.xml" package -DskipTests
+  "$ROOT/mvnw" -q -B -f "$ROOT/pom.xml" package
 fi
 
 mkdir -p "$LOGS"
@@ -37,6 +37,6 @@ for i in $(seq 1 "$N"); do
 done
 
 echo
-echo "Tableau de bord : http://localhost:8080"
+echo "Moniteur        : http://localhost:8080/api/philosophers"
 echo "Logs            : $LOGS"
 echo "Arrêt           : ./scripts/stop-local.sh"

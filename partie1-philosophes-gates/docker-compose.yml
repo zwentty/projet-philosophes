@@ -1,6 +1,6 @@
 # Partie 1 : 1 moniteur + 5 philosophes.
 #   docker compose up --build
-#   -> tableau de bord : http://localhost:8080
+#   -> moniteur        : http://localhost:8080/api/philosophers
 #   -> philosophe i     : http://localhost:808i/api/philosopher
 
 x-philosopher: &philosopher
