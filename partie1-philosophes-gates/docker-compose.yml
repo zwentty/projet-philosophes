@@ -11,28 +11,28 @@ services:
     build: ./philosopher-service
     environment:
       PHILOSOPHER_ID: 1
-      MONITOR_URL: http://monitor:8080
+      PHILOSOPHER_MONITORURL: http://monitor:8080
 
   philosopher-2:
     build: ./philosopher-service
     environment:
       PHILOSOPHER_ID: 2
-      MONITOR_URL: http://monitor:8080
+      PHILOSOPHER_MONITORURL: http://monitor:8080
 
   philosopher-3:
     build: ./philosopher-service
     environment:
       PHILOSOPHER_ID: 3
-      MONITOR_URL: http://monitor:8080
+      PHILOSOPHER_MONITORURL: http://monitor:8080
 
   philosopher-4:
     build: ./philosopher-service
     environment:
       PHILOSOPHER_ID: 4
-      MONITOR_URL: http://monitor:8080
+      PHILOSOPHER_MONITORURL: http://monitor:8080
 
   philosopher-5:
     build: ./philosopher-service
     environment:
       PHILOSOPHER_ID: 5
-      MONITOR_URL: http://monitor:8080
+      PHILOSOPHER_MONITORURL: http://monitor:8080

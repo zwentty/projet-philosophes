@@ -14,9 +14,8 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class PhilosopherService {
 
-    // Configuration : variables d'environnement définies dans docker-compose.yml
-    private final int id = Integer.parseInt(System.getenv("PHILOSOPHER_ID"));
-    private final String monitorUrl = System.getenv("MONITOR_URL");
+    // Configuration : id du philosophe et adresse du moniteur
+    private final PhilosopherConfig config;
 
     // Horloge logique locale : +1 à chaque événement envoyé
     private long clock = 0;
@@ -24,6 +23,11 @@ public class PhilosopherService {
     // Outils : tirage des durées aléatoires et envoi des requêtes HTTP
     private final Random random = new Random();
     private final RestTemplate restTemplate = new RestTemplate();
+
+    /** Spring donne automatiquement la configuration au service. */
+    public PhilosopherService(PhilosopherConfig config) {
+        this.config = config;
+    }
 
     /** Boucle infinie : Penser -> Avoir faim -> Manger -> Penser. */
     public void live() {
@@ -54,17 +58,17 @@ public class PhilosopherService {
     /** Avance l'horloge et envoie l'événement au moniteur. */
     private void sendEvent(String type) {
         clock = clock + 1;
-        System.out.println("Philosophe " + id + " | H=" + clock + " | " + type);
+        System.out.println("Philosophe " + config.id() + " | H=" + clock + " | " + type);
 
         Map<String, Object> event = new HashMap<>();
-        event.put("philosopherId", id);
+        event.put("philosopherId", config.id());
         event.put("type", type);
         event.put("clock", clock);
 
         try {
-            restTemplate.postForObject(monitorUrl + "/events", event, Void.class);
+            restTemplate.postForObject(config.monitorUrl() + "/events", event, Void.class);
         } catch (Exception e) {
-            System.out.println("Philosophe " + id + " | moniteur injoignable");
+            System.out.println("Philosophe " + config.id() + " | moniteur injoignable");
         }
     }
 
