@@ -1,9 +1,0 @@
-server:
-  port: 8081
-
-# Surchargeable en ligne de commande (--philosopher.id=3)
-# ou par variable d'environnement (PHILOSOPHER_ID=3, PHILOSOPHER_NAME=Kant, MONITOR_URL=...).
-philosopher:
-  id: 1
-  name: ""                     # vide => "Philosophe-<id>"
-  monitor-url: ${MONITOR_URL:http://localhost:8080}
