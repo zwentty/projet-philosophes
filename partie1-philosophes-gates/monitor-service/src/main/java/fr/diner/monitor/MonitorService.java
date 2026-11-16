@@ -9,45 +9,45 @@ import java.util.TreeMap;
 import org.springframework.stereotype.Service;
 
 /**
- * Mémorise les événements des philosophes et reconstruit leur historique.
- *
- * Les requêtes HTTP arrivent en parallèle (un thread Tomcat par requête) et pas
- * forcément dans l'ordre : les méthodes sont donc synchronized, et l'historique de
- * chaque philosophe est trié selon son horloge logique.
+ * Garde l'historique des événements de chaque philosophe.
+ * "synchronized" : plusieurs philosophes peuvent envoyer un événement en même temps.
  */
 @Service
 public class MonitorService {
 
-    /** Événement envoyé par un philosophe. */
-    public record Event(int philosopherId, String name, String type, long clock) {
+    /** Un événement envoyé par un philosophe. */
+    public record Event(int philosopherId, String type, long clock) {
     }
 
-    /** Vue courante d'un philosophe pour le tableau de bord. */
-    public record Philosopher(int id, String name, PhilosopherState state, long clock, long meals) {
-    }
-
+    // id du philosophe -> ses événements
     private final Map<Integer, List<Event>> histories = new TreeMap<>();
 
-    public synchronized void record(Event event) {
-        PhilosopherState.after(event.type());   // rejette un type inconnu
-        List<Event> history = histories.computeIfAbsent(event.philosopherId(), id -> new ArrayList<>());
+    public synchronized void addEvent(Event event) {
+        List<Event> history = histories.get(event.philosopherId());
+        if (history == null) {
+            history = new ArrayList<>();
+            histories.put(event.philosopherId(), history);
+        }
         history.add(event);
+
+        // Les requêtes peuvent arriver dans le désordre :
+        // on remet l'historique dans l'ordre de l'horloge logique.
         history.sort(Comparator.comparingLong(Event::clock));
     }
 
-    /** Historique d'un philosophe, dans l'ordre de son horloge logique. */
-    public synchronized List<Event> history(int id) {
-        return List.copyOf(histories.getOrDefault(id, List.of()));
+    /** Historique d'un philosophe, trié par horloge logique. */
+    public synchronized List<Event> getHistory(int id) {
+        return new ArrayList<>(histories.getOrDefault(id, new ArrayList<>()));
     }
 
-    /** État de chaque philosophe = celui qui suit son dernier événement (plus grande estampille). */
-    public synchronized List<Philosopher> philosophers() {
-        List<Philosopher> result = new ArrayList<>();
-        histories.forEach((id, history) -> {
+    /** Etat actuel de chaque philosophe = état après son dernier événement. */
+    public synchronized Map<Integer, PhilosopherState> getStates() {
+        Map<Integer, PhilosopherState> states = new TreeMap<>();
+        for (Map.Entry<Integer, List<Event>> entry : histories.entrySet()) {
+            List<Event> history = entry.getValue();
             Event last = history.get(history.size() - 1);
-            long meals = history.stream().filter(e -> e.type().equals("DONE")).count();
-            result.add(new Philosopher(id, last.name(), PhilosopherState.after(last.type()), last.clock(), meals));
-        });
-        return result;
+            states.put(entry.getKey(), PhilosopherState.afterEvent(last.type()));
+        }
+        return states;
     }
 }

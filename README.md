@@ -5,11 +5,11 @@ Du comportement naïf à l'exclusion mutuelle et à l'interblocage, avec des mic
 
 ## Organisation du dépôt
 
-Chaque partie du sujet a son propre dossier, autonome (son propre build Maven, ses scripts, son README).
+Chaque partie du sujet a son propre dossier, autonome (son propre build Maven, ses Dockerfiles, son README).
 
 | Dossier | Partie du sujet | État |
 |---|---|---|
-| [`partie1-philosophes-gates/`](partie1-philosophes-gates/) | 1 – Philosophes gâtés (aucune ressource partagée, moniteur + tableau de bord) | ✅ fait |
+| [`partie1-philosophes-gates/`](partie1-philosophes-gates/) | 1 – Philosophes gâtés (aucune ressource partagée, moniteur) | ✅ fait |
 | `partie2-superviseur/` | 2 – Philosophes sous la supervision d'un superviseur (version naïve + tests des failles) | à faire |
 | `partie3-section-critique/` | 3.1 / 3.2 – Section critique sans puis avec verrou | à faire |
 | `partie3-protocole-jetons/` | 3.3 – Protocole distribué par jetons | à faire |
@@ -22,17 +22,14 @@ Les noms des dossiers à venir sont une proposition : à ajuster en groupe.
 
 ## Prérequis
 
-- Java 17 ou plus récent (`java -version`)
-- Rien d'autre : chaque partie embarque le Maven Wrapper (`mvnw` / `mvnw.cmd`)
-- Optionnel : Docker (pour `docker compose`)
+- Docker (avec `docker compose`)
 
 ## Démarrage rapide (partie 1)
 
-```powershell
+```bash
 cd partie1-philosophes-gates
-.\scripts\start-local.ps1        # Windows  (Linux/macOS : ./scripts/start-local.sh)
-# Tableau de bord : http://localhost:8080
-.\scripts\stop-local.ps1
+docker compose up --build
+# Etat des philosophes : http://localhost:8080/philosophers
 ```
 
 Voir [partie1-philosophes-gates/README.md](partie1-philosophes-gates/README.md) pour le détail.
@@ -42,5 +39,5 @@ Voir [partie1-philosophes-gates/README.md](partie1-philosophes-gates/README.md) 
 - `main` doit toujours compiler et passer les tests.
 - Une branche par fonctionnalité : `partie2/superviseur-naif`, `partie3/verrou`, ...
 - Fusion dans `main` via Pull Request relue par au moins un autre membre.
-- Avant de pousser : `./mvnw verify` dans le dossier de la partie concernée.
+- Avant de pousser : vérifier que `docker compose up --build` fonctionne dans le dossier de la partie concernée.
 - Messages de commit courts et explicites, au présent (« Ajoute le superviseur naïf »).
