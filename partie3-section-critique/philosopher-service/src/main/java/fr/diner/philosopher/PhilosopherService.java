@@ -22,11 +22,16 @@ public class PhilosopherService {
 
     // Outils : tirage des durées aléatoires et envoi des requêtes HTTP
     private final Random random = new Random();
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
     /** Spring donne automatiquement la configuration au service. */
     public PhilosopherService(PhilosopherConfig config) {
+        this(config, new RestTemplate());
+    }
+
+    PhilosopherService(PhilosopherConfig config, RestTemplate restTemplate) {
         this.config = config;
+        this.restTemplate = restTemplate;
     }
 
     /** Boucle infinie : Penser -> Avoir faim -> Manger -> Penser. */
@@ -60,7 +65,7 @@ public class PhilosopherService {
     }
 
     /** Demande les deux fourchettes au superviseur. Renvoie true s'il les a obtenues. */
-    private boolean takeForks() {
+    boolean takeForks() {
         try {
             String url = config.supervisorUrl() + "/forks/" + config.id() + "/take";
             Boolean ok = restTemplate.postForObject(url, null, Boolean.class);
@@ -72,7 +77,7 @@ public class PhilosopherService {
     }
 
     /** Rend les deux fourchettes au superviseur. */
-    private void releaseForks() {
+    void releaseForks() {
         try {
             String url = config.supervisorUrl() + "/forks/" + config.id() + "/release";
             restTemplate.postForObject(url, null, Void.class);
@@ -82,7 +87,7 @@ public class PhilosopherService {
     }
 
     /** Avance l'horloge et envoie l'événement au superviseur. */
-    private void sendEvent(String type) {
+    void sendEvent(String type) {
         clock = clock + 1;
         System.out.println("Philosophe " + config.id() + " | H=" + clock + " | " + type);
 

@@ -1,5 +1,6 @@
 # Build
 target/
+.maven-repository/
 !.mvn/wrapper/maven-wrapper.jar
 
 # Logs des scripts de lancement
