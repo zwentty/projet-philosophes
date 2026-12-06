@@ -1,0 +1,50 @@
+# Partie 3.3 : 5 philosophes, AUCUN superviseur. Ils s'échangent les jetons directement.
+# Lancer : docker compose up --build
+# Etat de chaque philosophe : http://localhost:8081/state ... http://localhost:8085/state
+
+services:
+  philosopher-1:
+    build: ./philosopher-service
+    ports:
+      - "8081:8080"
+    environment:
+      PHILOSOPHER_ID: 1
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_PEERURL: http://philosopher-%d:8080
+
+  philosopher-2:
+    build: ./philosopher-service
+    ports:
+      - "8082:8080"
+    environment:
+      PHILOSOPHER_ID: 2
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_PEERURL: http://philosopher-%d:8080
+
+  philosopher-3:
+    build: ./philosopher-service
+    ports:
+      - "8083:8080"
+    environment:
+      PHILOSOPHER_ID: 3
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_PEERURL: http://philosopher-%d:8080
+
+  philosopher-4:
+    build: ./philosopher-service
+    ports:
+      - "8084:8080"
+    environment:
+      PHILOSOPHER_ID: 4
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_PEERURL: http://philosopher-%d:8080
+
+  philosopher-5:
+    build: ./philosopher-service
+    ports:
+      - "8085:8080"
+    environment:
+      PHILOSOPHER_ID: 5
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_PEERURL: http://philosopher-%d:8080
+      
