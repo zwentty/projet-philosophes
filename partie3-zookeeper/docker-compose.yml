@@ -1,0 +1,59 @@
+# Partie 3.4 : 5 philosophes coordonnés par ZooKeeper (verrous distribués Apache Curator).
+# Lancer : docker compose up --build
+# Etat de chaque philosophe : http://localhost:8091/state ... http://localhost:8095/state
+
+services:
+  zookeeper:
+    image: zookeeper:3.9
+    ports:
+      - "2181:2181"
+
+  philosopher-1:
+    build: ./philosopher-service
+    depends_on: [zookeeper]
+    ports:
+      - "8091:8080"
+    environment:
+      PHILOSOPHER_ID: 1
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_ZOOKEEPER: zookeeper:2181
+
+  philosopher-2:
+    build: ./philosopher-service
+    depends_on: [zookeeper]
+    ports:
+      - "8092:8080"
+    environment:
+      PHILOSOPHER_ID: 2
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_ZOOKEEPER: zookeeper:2181
+
+  philosopher-3:
+    build: ./philosopher-service
+    depends_on: [zookeeper]
+    ports:
+      - "8093:8080"
+    environment:
+      PHILOSOPHER_ID: 3
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_ZOOKEEPER: zookeeper:2181
+
+  philosopher-4:
+    build: ./philosopher-service
+    depends_on: [zookeeper]
+    ports:
+      - "8094:8080"
+    environment:
+      PHILOSOPHER_ID: 4
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_ZOOKEEPER: zookeeper:2181
+
+  philosopher-5:
+    build: ./philosopher-service
+    depends_on: [zookeeper]
+    ports:
+      - "8095:8080"
+    environment:
+      PHILOSOPHER_ID: 5
+      PHILOSOPHER_COUNT: 5
+      PHILOSOPHER_ZOOKEEPER: zookeeper:2181
