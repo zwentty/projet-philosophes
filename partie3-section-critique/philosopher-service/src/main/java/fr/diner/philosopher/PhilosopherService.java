@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -25,6 +26,7 @@ public class PhilosopherService {
     private final RestTemplate restTemplate;
 
     /** Spring donne automatiquement la configuration au service. */
+    @Autowired
     public PhilosopherService(PhilosopherConfig config) {
         this(config, new RestTemplate());
     }

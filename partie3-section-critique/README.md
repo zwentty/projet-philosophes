@@ -32,3 +32,18 @@ docker compose up --build
 | POST | `/events` | Reçoit un événement d'un philosophe |
 | GET | `/philosophers` | État de chaque philosophe |
 | GET | `/philosophers/{id}` | Historique d'un philosophe |
+
+## Partie 3.1 – Sans verrou
+
+Lancer : `docker compose -f docker-compose-sans-verrou.yml up --build`
+Nombre de conflits : http://localhost:8080/forks/conflicts
+
+Sans `synchronized`, deux threads Tomcat peuvent vérifier en même temps que F_i et F_i+1
+sont libres, puis les réserver tous les deux : deux philosophes voisins croient tenir
+la même fourchette. Le service sans verrou (`UnsafeForkService`) n'est activé qu'avec
+`SUPERVISOR_LOCK=false` ; sinon, c'est la version avec verrou (3.2) qui tourne.
+
+Exemple observé : `CONFLIT n°1 : le philosophe 2 prend une fourchette déjà tenue (gauche=0, droite=3)`,
+F3 était tenue par le philosophe 3, qui était en train de manger.
+
+Test : `UnsafeForkServiceTest`.

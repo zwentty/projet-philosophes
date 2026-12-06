@@ -1,0 +1,42 @@
+# Lance le superviseur et 5 philosophes : docker compose up --build
+# Fourchettes   : http://localhost:8080/forks
+# Philosophes   : http://localhost:8080/philosophers
+
+services:
+  supervisor:
+    build: ./supervisor-service
+    ports:
+      - "8080:8080"
+    environment:
+      SUPERVISOR_PHILOSOPHERS: 5
+      SUPERVISOR_LOCK: "false"
+
+  philosopher-1:
+    build: ./philosopher-service
+    environment:
+      PHILOSOPHER_ID: 1
+      PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
+
+  philosopher-2:
+    build: ./philosopher-service
+    environment:
+      PHILOSOPHER_ID: 2
+      PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
+
+  philosopher-3:
+    build: ./philosopher-service
+    environment:
+      PHILOSOPHER_ID: 3
+      PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
+
+  philosopher-4:
+    build: ./philosopher-service
+    environment:
+      PHILOSOPHER_ID: 4
+      PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
+
+  philosopher-5:
+    build: ./philosopher-service
+    environment:
+      PHILOSOPHER_ID: 5
+      PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
