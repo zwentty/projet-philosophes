@@ -1,0 +1,61 @@
+# Partie 2 : moniteur + superviseur naïf + 5 philosophes
+#   docker compose up --build
+#
+# Scénario "interblocage rapide" (PowerShell) :
+#   $env:THINK_MAX_MS=10; $env:FORK_DELAY_MS=1000; docker compose up --build
+
+x-philosopher: &philosopher
+  build: ./philosopher-service
+  depends_on: [monitor, supervisor]
+
+x-philosopher-env: &philosopher-env
+  PHILOSOPHER_MONITORURL: http://monitor:8080
+  PHILOSOPHER_SUPERVISORURL: http://supervisor:8080
+  PHILOSOPHER_FORKS: 5
+  PHILOSOPHER_THINKMINMS: ${THINK_MIN_MS:-2000}
+  PHILOSOPHER_THINKMAXMS: ${THINK_MAX_MS:-6000}
+  PHILOSOPHER_FORKDELAYMS: ${FORK_DELAY_MS:-0}
+
+services:
+  monitor:
+    build: ./monitor-service
+    ports:
+      - "8080:8080"
+
+  supervisor:
+    build: ./supervisor-service
+    ports:
+      - "8081:8080"
+    environment:
+      SUPERVISOR_FORKS: 5
+      SUPERVISOR_RACE_DELAY_MS: ${RACE_DELAY_MS:-0}
+
+  philosopher-1:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: 1
+
+  philosopher-2:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: 2
+
+  philosopher-3:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: 3
+
+  philosopher-4:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: 4
+
+  philosopher-5:
+    <<: *philosopher
+    environment:
+      <<: *philosopher-env
+      PHILOSOPHER_ID: 5
